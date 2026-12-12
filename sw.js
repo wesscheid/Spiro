@@ -4,7 +4,7 @@
  * themes are never cached). Bump CACHE below on every release that changes
  * the ?v= cache-buster so deploys invalidate cleanly. */
 
-const CACHE = 'spiralmuse-v2';
+const CACHE = 'spiralmuse-v3';
 
 const APP_SHELL = [
   './',
@@ -13,11 +13,11 @@ const APP_SHELL = [
   './logo_ws.png',
   './favicon.ico',
   './spiralmuse_cropped.png',
-  './style.css?v=2.4',
+  './style.css?v=2.6',
   './themes.js?v=2.4',
   './CurveFactory.js?v=2.4',
-  './ParameterManager.js?v=2.4',
-  './spiro.js?v=2.4',
+  './ParameterManager.js?v=2.5',
+  './spiro.js?v=2.7',
 ];
 
 self.addEventListener('install', (event) => {

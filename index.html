@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Splash&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="style.css?v=2.5">
+  <link rel="stylesheet" href="style.css?v=2.6">
 </head>
 <body>
   <main class="studio">
@@ -41,6 +41,7 @@
   </main>
 
   <aside id="controls" hidden aria-labelledby="inspectorTitle">
+    <div id="sheetHandle" role="slider" tabindex="0" aria-label="Inspector height" aria-orientation="vertical" aria-valuemin="25" aria-valuemax="70" aria-valuenow="40" aria-valuetext="40 percent of screen height" title="Drag to resize inspector"><span aria-hidden="true"></span></div>
     <header class="inspector-header">
       <h2 id="inspectorTitle">Inspector</h2>
       <button type="button" id="inspectorClose">Close</button>
@@ -328,6 +329,57 @@
       inspectorToggle.setAttribute("aria-expanded", String(open));
       (open ? inspectorClose : inspectorToggle).focus();
     }
+
+    const sheetHandle = document.getElementById("sheetHandle");
+    const sheetSnaps = [25, 40, 70];
+    let sheetPercent = 40;
+    const isSheetLayout = () => window.matchMedia("(max-width: 720px)").matches;
+    function setSheetHeight(percent, snap = false) {
+      sheetPercent = snap
+        ? sheetSnaps.reduce((best, value) => Math.abs(value - percent) < Math.abs(best - percent) ? value : best)
+        : Math.min(78, Math.max(18, percent));
+      if (isSheetLayout()) inspector.style.height = `${sheetPercent}dvh`;
+      sheetHandle.setAttribute("aria-valuenow", String(Math.round(sheetPercent)));
+      sheetHandle.setAttribute("aria-valuetext", `${Math.round(sheetPercent)} percent of screen height`);
+    }
+    let sheetDrag = null;
+    sheetHandle.addEventListener("pointerdown", (event) => {
+      if (!isSheetLayout()) return;
+      sheetDrag = { id: event.pointerId, startY: event.clientY, startPercent: sheetPercent };
+      sheetHandle.setPointerCapture(event.pointerId);
+      inspector.classList.add("sheet-dragging");
+      event.preventDefault();
+    });
+    sheetHandle.addEventListener("pointermove", (event) => {
+      if (!sheetDrag || event.pointerId !== sheetDrag.id) return;
+      setSheetHeight(sheetDrag.startPercent + (sheetDrag.startY - event.clientY) / window.innerHeight * 100);
+    });
+    const endSheetDrag = (event) => {
+      if (!sheetDrag || event.pointerId !== sheetDrag.id) return;
+      sheetDrag = null;
+      inspector.classList.remove("sheet-dragging");
+      setSheetHeight(sheetPercent, true);
+    };
+    sheetHandle.addEventListener("pointerup", endSheetDrag);
+    sheetHandle.addEventListener("pointercancel", endSheetDrag);
+    sheetHandle.addEventListener("dblclick", () => {
+      const next = sheetSnaps.find((value) => value > sheetPercent + 1) ?? sheetSnaps[0];
+      setSheetHeight(next, true);
+    });
+    sheetHandle.addEventListener("keydown", (event) => {
+      const index = sheetSnaps.indexOf(sheetPercent);
+      if (event.key === "ArrowUp") setSheetHeight(sheetSnaps[Math.min(sheetSnaps.length - 1, index + 1)], true);
+      else if (event.key === "ArrowDown") setSheetHeight(sheetSnaps[Math.max(0, index - 1)], true);
+      else if (event.key === "Home") setSheetHeight(25, true);
+      else if (event.key === "End") setSheetHeight(70, true);
+      else return;
+      event.preventDefault();
+    });
+    window.addEventListener("resize", () => {
+      if (isSheetLayout()) setSheetHeight(sheetPercent, true);
+      else inspector.style.removeProperty("height");
+    });
+    setSheetHeight(40, true);
 
     inspectorToggle.addEventListener("click", () => setInspectorOpen(inspector.hidden));
     inspectorClose.addEventListener("click", () => setInspectorOpen(false));
