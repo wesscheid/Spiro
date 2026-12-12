@@ -4,7 +4,7 @@
  * themes are never cached). Bump CACHE below on every release that changes
  * the ?v= cache-buster so deploys invalidate cleanly. */
 
-const CACHE = 'spiralmuse-v1';
+const CACHE = 'spiralmuse-v2';
 
 const APP_SHELL = [
   './',
