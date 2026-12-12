@@ -1,0 +1,25 @@
+{
+  "background_color": "#11141c",
+  "description": "An interactive spirograph playground \u2014 real-time mathematical patterns, dual-curve blending, community presets, and plotter-ready SVG export.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "2048x2048",
+      "src": "logo_ws.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "2048x2048",
+      "src": "logo_ws.png",
+      "type": "image/png"
+    }
+  ],
+  "name": "SpiralMuse",
+  "orientation": "any",
+  "scope": "./",
+  "short_name": "SpiralMuse",
+  "start_url": "./",
+  "theme_color": "#11141c"
+}

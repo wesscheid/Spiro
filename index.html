@@ -4,6 +4,11 @@
   <meta charset="utf-8" />
   <title>SpiralMuse | WS</title>
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#11141c">
+  <link rel="apple-touch-icon" href="logo_ws.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="SpiralMuse — an interactive spirograph playground. Explore 17+ mathematical curve families in real time, blend dual curves, save presets, and export plotter-ready SVG.">
   <meta property="og:title" content="SpiralMuse | WS">
@@ -412,5 +417,14 @@
 
   <!-- Toast Notification -->
   <div id="toast-notification">Link copied to clipboard!</div>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function (err) {
+      console.warn('Service worker registration failed:', err);
+    });
+  });
+}
+</script>
 </body>
 </html>
